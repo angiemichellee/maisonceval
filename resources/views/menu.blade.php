@@ -57,6 +57,11 @@
                     </div>
                 </div>
             @endforeach
+
+            {{-- tombol halaman: ‹ 1 2 3 › --}}
+            <div class="pagination-wrap">
+                {{ $menus->links() }}
+            </div>
         </div>
     </section>
 

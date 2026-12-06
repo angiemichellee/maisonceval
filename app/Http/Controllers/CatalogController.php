@@ -11,8 +11,11 @@ class CatalogController extends Controller
 {
     // /catalog/christmas
 
-    public function show($slug) {
-        $catalog = Catalog::activeData()->firstWhere('slug', $slug); // dari active catalog simpan data pertama yg slugny sama
+    public function show(Catalog $catalog) { // Laravel cari catalog yang slug-nya sama dengan URL
+        // katalog yang disembunyikan (is_active = 0) tidak boleh dibuka
+        if ($catalog->is_active == 0) {
+            abort(404);
+        }
 
         return view('catalog', [
             'title' => $catalog->name . ' · Maison Céval', 

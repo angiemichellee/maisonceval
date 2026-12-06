@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             MenuSeeder::class,
             ContactSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }

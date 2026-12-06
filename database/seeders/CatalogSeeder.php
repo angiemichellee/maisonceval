@@ -37,14 +37,6 @@ class CatalogSeeder extends Seeder
             'is_seasonal' => true,
         ]);
 
-        // To add a new catalog later, copy one block, for example:
-        // Catalog::create([
-        //     'name' => 'Halloween Collection',
-        //     'slug' => 'halloween',
-        //     'tagline' => 'Spooky-sweet treats for the season.',
-        //     'image' => 'images/products/halloween-cover.jpg',
-        //     'color' => '#B4541A',
-        //     'is_seasonal' => true,
-        // ]);
+        
     }
 }

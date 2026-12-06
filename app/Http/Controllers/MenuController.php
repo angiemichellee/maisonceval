@@ -46,7 +46,7 @@ class MenuController extends Controller {
     // SATU MENU /menu/lemon-pie-tart
     public function show($slug) {
         $menu = Menu::visible()->firstWhere('slug', $slug); 
-
+        //$related = Menu::where('catalog_id', $menu -> id) -> get();
         return view('showmenu', [
             'title' => $menu->name . ' · Maison Céval',
             'active' => 'menu',

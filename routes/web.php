@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminCatalogController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminMenuController;
 use App\Http\Controllers\AuthController;
@@ -43,4 +44,12 @@ Route::middleware(['auth', AdminOnly::class])->group(function () {
     Route::put('/admin/menus/{menu}', [AdminMenuController::class, 'update']);
     // DELETE: hapus menu
     Route::delete('/admin/menus/{menu}', [AdminMenuController::class, 'destroy']);
+
+    // CRUD KATALOG (Everyday Menu, Christmas Collection, ...)
+    Route::get('/admin/catalogs', [AdminCatalogController::class, 'index']);
+    Route::get('/admin/catalogs/create', [AdminCatalogController::class, 'create']);
+    Route::post('/admin/catalogs', [AdminCatalogController::class, 'store']);
+    Route::get('/admin/catalogs/{catalog}/edit', [AdminCatalogController::class, 'edit']);
+    Route::put('/admin/catalogs/{catalog}', [AdminCatalogController::class, 'update']);
+    Route::delete('/admin/catalogs/{catalog}', [AdminCatalogController::class, 'destroy']);
 });

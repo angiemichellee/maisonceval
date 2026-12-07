@@ -31,9 +31,26 @@
                 @endforeach
             </nav>
 
-            {{-- kl kategori ga ada menunya --}}
+            {{-- SEARCH: /menu?search=matcha --}}
+            <form action="/menu" method="GET" class="menu-search">
+                <label for="search" class="sr-only">Search the menu</label>
+                <input type="text" id="search" name="search" value="{{ $search }}" placeholder="Search a cake, e.g. matcha">
+                <button type="submit" class="btn btn--small">Search</button>
+            </form>
+
+            @if ($search != '')
+                <p class="menu-search__result">
+                    Results for "{{ $search }}" · <a href="/menu">Show all</a>
+                </p>
+            @endif
+
+            {{-- kl kategori ga ada menunya / pencarian tidak ketemu --}}
             @if ($menus->isEmpty())
-                <p class="empty-state">No cakes here yet. Please check back soon.</p>
+                @if ($search != '')
+                    <p class="empty-state">No cakes match "{{ $search }}". Try another word.</p>
+                @else
+                    <p class="empty-state">No cakes here yet. Please check back soon.</p>
+                @endif
             @endif
 
             {{-- loop per katalog kyk Everyday Menu, Christmas Collection --}}

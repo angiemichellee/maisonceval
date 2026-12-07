@@ -34,7 +34,7 @@
     <section class="admin-card">
         <div class="admin-card__head">
             <h2 class="admin-card__title">Katalog</h2>
-            <a href="/admin/menus" class="admin-link">Kelola menu</a>
+            <a href="/admin/catalogs" class="admin-link">Kelola katalog</a>
         </div>
         <table class="admin-table">
             <thead>

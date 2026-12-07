@@ -10,12 +10,18 @@ use Illuminate\Support\Facades\Storage;
 
 class AdminMenuController extends Controller
 {
-    // READ: tabel semua menu  ->  GET /admin/menus
-    public function index()
+    // READ: tabel semua menu (+ pencarian)  ->  GET /admin/menus?search=cheesecake
+    public function index(Request $request)
     {
+        $search = $request->query('search', ''); // kata yang diketik di kotak cari
+
         return view('admin.menus.index', [
             'title' => 'Kelola Menu · Admin',
-            'menus' => Menu::orderBy('id')->paginate(10), // 10 menu per halaman
+            'search' => $search,
+            'menus' => Menu::where('name', 'like', '%' . $search . '%')
+                ->orderBy('id')
+                ->paginate(10) // 10 menu per halaman
+                ->withQueryString(), // ?search=... tetap ikut saat pindah halaman
             'catalogs' => Catalog::all(),
             'categories' => Category::all(),
         ]);

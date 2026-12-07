@@ -6,22 +6,27 @@ use App\Models\Catalog;
 use App\Models\Category;
 use App\Models\Contact;
 use App\Models\Menu;
+use Illuminate\Http\Request;
 
 
 class MenuController extends Controller {
-    // SEMUA MENU
-    public function index() {
+    // SEMUA MENU (+ pencarian)  /menu?search=matcha
+    public function index(Request $request) {
+        $search = $request->query('search', ''); // kata yang diketik di kotak cari
         $catalogIds = Catalog::activeData()->pluck('id'); // id semua katalog yang aktif
 
         return view('menu', [
             'title' => 'Menu · Maison Céval',
             'active' => 'menu',
             'selected' => null,
+            'search' => $search,
             'menus' => Menu::where('is_available', 1)
                 ->whereIn('catalog_id', $catalogIds)
+                ->where('name', 'like', '%' . $search . '%')
                 ->orderBy('catalog_id')
                 ->orderBy('id')
-                ->paginate(8), // 8 produk per halaman
+                ->paginate(8) // 8 produk per halaman
+                ->withQueryString(), // ?search=... tetap ikut saat pindah halaman
             'catalogs' => Catalog::activeData(),
             'categories' => Category::all(),
             'contact' => Contact::current(),
@@ -39,6 +44,7 @@ class MenuController extends Controller {
             'title' => $category->name . ' · Menu · Maison Céval',
             'active' => 'menu',
             'selected' => $category,
+            'search' => '',
             'menus' => Menu::where('is_available', 1)
                 ->whereIn('catalog_id', $catalogIds)
                 ->where('category_id', $category->id)

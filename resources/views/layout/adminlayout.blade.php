@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/maison.css?v=9">
+    <link rel="stylesheet" href="/css/maison.css?v=10">
 </head>
 <body class="admin">
     @auth
@@ -23,6 +23,7 @@
                 <nav class="admin-side__nav">
                     <a href="/admin" class="{{ request()->is('admin') ? 'is-active' : '' }}">Dashboard</a>
                     <a href="/admin/menus" class="{{ request()->is('admin/menus*') ? 'is-active' : '' }}">Menu</a>
+                    <a href="/admin/catalogs" class="{{ request()->is('admin/catalogs*') ? 'is-active' : '' }}">Katalog</a>
                     <a href="/" target="_blank">Lihat website</a>
                 </nav>
 
@@ -39,6 +40,9 @@
                 {{-- pesan sukses dari ->with('success', '...') di controller --}}
                 @if (session('success'))
                     <p class="admin-alert">{{ session('success') }}</p>
+                @endif
+                @if (session('error'))
+                    <p class="admin-alert admin-alert--error">{{ session('error') }}</p>
                 @endif
 
                 @yield('content')

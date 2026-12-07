@@ -11,6 +11,16 @@
         <a href="/admin/menus/create" class="btn btn--small">Tambah menu</a>
     </div>
 
+    {{-- SEARCH: kata dikirim lewat URL -> /admin/menus?search=matcha --}}
+    <form action="/admin/menus" method="GET" class="admin-search">
+        <label for="search" class="sr-only">Cari menu</label>
+        <input type="text" id="search" name="search" value="{{ $search }}" placeholder="Cari nama menu, misalnya matcha">
+        <button type="submit" class="btn btn--small">Cari</button>
+        @if ($search != '')
+            <a href="/admin/menus" class="admin-link">Hapus pencarian</a>
+        @endif
+    </form>
+
     <div class="admin-card admin-card--flush">
         <div class="admin-table-wrap">
             <table class="admin-table admin-table--menus">
@@ -67,7 +77,11 @@
         </div>
 
         @if ($menus->isEmpty())
-            <p class="admin-empty">Belum ada menu. <a href="/admin/menus/create">Tambah menu pertama</a>.</p>
+            @if ($search != '')
+                <p class="admin-empty">Tidak ada menu dengan nama "{{ $search }}". Coba kata lain.</p>
+            @else
+                <p class="admin-empty">Belum ada menu. <a href="/admin/menus/create">Tambah menu pertama</a>.</p>
+            @endif
         @endif
     </div>
 

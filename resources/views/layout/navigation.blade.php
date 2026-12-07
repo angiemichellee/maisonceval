@@ -9,8 +9,7 @@
         <nav class="site-nav" id="site-nav" aria-label="Main">
             <ul class="site-nav__list">
                 <li><a href="/" class="site-nav__link {{ $active == 'home' ? 'is-active' : '' }}">Home</a></li>
-                <li><a href="/#catalogs" class="site-nav__link {{ $active == 'catalog' ? 'is-active' : '' }}">Catalog</a></li>
-                <li><a href="/menu" class="site-nav__link {{ $active == 'menu' ? 'is-active' : '' }}">Menu</a></li>
+                <li><a href="/menu" class="site-nav__link {{ $active == 'menu' || $active == 'catalog' ? 'is-active' : '' }}">Menu</a></li>
             </ul>
 
             <a href="#ordering" class="btn btn--small site-nav__cta">Order now</a>

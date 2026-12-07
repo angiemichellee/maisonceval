@@ -13,7 +13,8 @@ class UserSeeder extends Seeder
     {
         User::create([
             'name' => 'Admin Maison Céval',
-            'email' => env('ADMIN_EMAIL'),
+            'username' => env('ADMIN_USERNAME'),
+            'email' => 'admin@maisonceval.com',
             'password' => Hash::make(env('ADMIN_PASSWORD')), // password disimpan dalam bentuk hash
             'role' => 'admin',
         ]);

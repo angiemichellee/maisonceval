@@ -10,9 +10,9 @@
         <form action="/login" method="POST" class="admin-form">
             @csrf
 
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="{{ old('email') }}" autofocus>
-            @error('email') <p class="form-error">{{ $message }}</p> @enderror
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="{{ old('username') }}" autocomplete="username" autofocus>
+            @error('username') <p class="form-error">{{ $message }}</p> @enderror
 
             <label for="password">Password</label>
             <input type="password" id="password" name="password">

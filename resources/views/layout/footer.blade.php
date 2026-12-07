@@ -41,5 +41,12 @@
     <div class="container site-footer__bottom">
         <span>&copy; {{ date('Y') }} Maison Céval. All rights reserved.</span>
         <span>Pure Taste. Pure Class.</span>
+
+        {{-- link ke halaman admin: kalau sudah login ke dashboard, kalau belum ke login --}}
+        @auth
+            <a href="/admin" class="site-footer__admin">Dashboard admin</a>
+        @else
+            <a href="/login" class="site-footer__admin">Admin login</a>
+        @endauth
     </div>
 </footer>

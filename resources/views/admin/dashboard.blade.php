@@ -4,52 +4,61 @@
 
 @section('content')
     <div class="admin-head">
-        <h1 class="admin-title">Halo, {{ auth()->user()->name }}</h1>
-        <a href="/admin/menus/create" class="btn btn--small">+ Tambah menu</a>
+        <div>
+            <h1 class="admin-title">Halo, {{ auth()->user()->name }}</h1>
+            <p class="admin-head__sub">Ringkasan menu yang ada di website.</p>
+        </div>
+        <a href="/admin/menus/create" class="btn btn--small">Tambah menu</a>
     </div>
 
-    <div class="admin-stats">
-        <div class="admin-stat">
-            <span class="admin-stat__num">{{ $totalMenus }}</span>
-            <span class="admin-stat__label">Total menu</span>
+    {{-- angka ringkasan --}}
+    <dl class="admin-stats">
+        <div>
+            <dt>Total menu</dt>
+            <dd>{{ $totalMenus }}</dd>
         </div>
-        <div class="admin-stat">
-            <span class="admin-stat__num">{{ $shownMenus }}</span>
-            <span class="admin-stat__label">Tampil di website</span>
+        <div>
+            <dt>Tampil di website</dt>
+            <dd>{{ $shownMenus }}</dd>
         </div>
-        <div class="admin-stat">
-            <span class="admin-stat__num">{{ $catalogs->count() }}</span>
-            <span class="admin-stat__label">Katalog</span>
+        <div>
+            <dt>Katalog</dt>
+            <dd>{{ $catalogs->count() }}</dd>
         </div>
-        <div class="admin-stat">
-            <span class="admin-stat__num">{{ $categories->count() }}</span>
-            <span class="admin-stat__label">Kategori</span>
+        <div>
+            <dt>Kategori</dt>
+            <dd>{{ $categories->count() }}</dd>
         </div>
-    </div>
+    </dl>
 
-    <h2 class="admin-subtitle">Menu per katalog</h2>
-    <div class="admin-table-wrap">
+    <section class="admin-card">
+        <div class="admin-card__head">
+            <h2 class="admin-card__title">Katalog</h2>
+            <a href="/admin/menus" class="admin-link">Kelola menu</a>
+        </div>
         <table class="admin-table">
             <thead>
                 <tr>
-                    <th>Katalog</th>
-                    <th>Jumlah menu tampil</th>
+                    <th>Nama katalog</th>
+                    <th>Menu tampil</th>
                     <th>Status</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($catalogs as $catalog)
                     <tr>
-                        <td>{{ $catalog->name }}</td>
+                        <td><span class="admin-dot" style="--dot: {{ $catalog->color }}"></span>{{ $catalog->name }}</td>
                         <td>{{ $catalog->countMenus() }}</td>
-                        <td>{{ $catalog->is_active ? 'Aktif' : 'Disembunyikan' }}</td>
+                        <td>
+                            @if ($catalog->is_active)
+                                <span class="status status--on">Aktif</span>
+                            @else
+                                <span class="status status--off">Disembunyikan</span>
+                            @endif
+                        </td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
-    </div>
-
-    <p class="admin-links">
-        <a href="/admin/menus" class="btn btn--ghost">Kelola menu</a>
-    </p>
+    </section>
 @endsection

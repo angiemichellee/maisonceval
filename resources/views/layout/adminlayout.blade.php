@@ -9,38 +9,44 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/maison.css?v=8">
+    <link rel="stylesheet" href="/css/maison.css?v=9">
 </head>
 <body class="admin">
-    <header class="admin-bar">
-        <div class="container admin-bar__inner">
-            <a href="/admin" class="admin-bar__brand">
-                <img src="/images/logo-mark.png" alt="" width="28" height="33">
-                Admin Maison Céval
-            </a>
-            {{-- menu admin hanya tampil kalau sudah login --}}
-            @auth
-                <nav class="admin-bar__nav">
-                    <a href="/admin">Dashboard</a>
-                    <a href="/admin/menus">Menu</a>
+    @auth
+        {{-- sudah login: sidebar + isi halaman --}}
+        <div class="admin-shell">
+            <aside class="admin-side">
+                <a href="/admin" class="admin-side__brand">
+                    <img src="/images/logo-light.png" alt="Maison Céval" width="584" height="613">
+                </a>
+
+                <nav class="admin-side__nav">
+                    <a href="/admin" class="{{ request()->is('admin') ? 'is-active' : '' }}">Dashboard</a>
+                    <a href="/admin/menus" class="{{ request()->is('admin/menus*') ? 'is-active' : '' }}">Menu</a>
                     <a href="/" target="_blank">Lihat website</a>
-                    <span class="admin-bar__user">{{ auth()->user()->name }}</span>
+                </nav>
+
+                <div class="admin-side__user">
+                    <span>{{ auth()->user()->name }}</span>
                     <form action="/logout" method="POST">
                         @csrf
-                        <button type="submit" class="btn btn--small btn--ghost">Logout</button>
+                        <button type="submit">Logout</button>
                     </form>
-                </nav>
-            @endauth
+                </div>
+            </aside>
+
+            <main class="admin-main">
+                {{-- pesan sukses dari ->with('success', '...') di controller --}}
+                @if (session('success'))
+                    <p class="admin-alert">{{ session('success') }}</p>
+                @endif
+
+                @yield('content')
+            </main>
         </div>
-    </header>
-
-    <main class="container admin-main">
-        {{-- pesan sukses dari ->with('success', '...') di controller --}}
-        @if (session('success'))
-            <p class="admin-alert">{{ session('success') }}</p>
-        @endif
-
+    @else
+        {{-- belum login (halaman login) --}}
         @yield('content')
-    </main>
+    @endauth
 </body>
 </html>

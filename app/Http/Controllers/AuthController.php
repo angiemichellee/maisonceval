@@ -27,10 +27,10 @@ class AuthController extends Controller
     // POST /logout
     public function logout(Request $request)
     {
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        Auth::logout(); // keluarkan user
+        $request->session()->invalidate(); //hapus session
+        $request->session()->regenerateToken(); // regenerate token csrf baru
 
-        return redirect('/login');
+        return redirect('/login'); 
     }
 }

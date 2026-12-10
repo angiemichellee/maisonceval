@@ -1,8 +1,8 @@
-<?php     // pembuka file PHP
+<?php     
 
-namespace App\Http\Controllers;     // alamat (folder) class ini: app/Http/Controllers
+namespace App\Http\Controllers;     
 
-abstract class Controller     // class induk semua controller (abstract = tidak dipakai langsung, cuma diturunkan)
-{     // awal isi class
+abstract class Controller     
+{     
     //
-}     // akhir class
+}    

@@ -1,21 +1,21 @@
-<?php     // pembuka file PHP
+<?php   
 
-namespace App\Http\Controllers;     // alamat (folder) class ini: app/Http/Controllers
+namespace App\Http\Controllers;    
 
-use App\Models\Catalog;     // pakai model Catalog
-use App\Models\Category;     // pakai model Category
-use App\Models\Contact;     // pakai model Contact
-use App\Models\Menu;     // pakai model Menu
-use Illuminate\Http\Request;     // Request = data dari URL, misal ?search=
+use App\Models\Catalog;    
+use App\Models\Category;    
+use App\Models\Contact;    
+use App\Models\Menu;   
+use Illuminate\Http\Request;    
 
 
-class MenuController extends Controller {     // controller untuk halaman menu (semua menu, per kategori, satu menu)
-    // SEMUA MENU (+ pencarian)  /menu?search=matcha
+class MenuController extends Controller {    
+   
     public function index(Request $request) {     // fungsi index, dipanggil dari route /menu
         $search = $request->query('search', ''); // kata yang diketik di kotak cari
         $catalogIds = Catalog::activeData()->pluck('id'); // id semua katalog yang aktif
 
-        return view('menu', [     // buka view resources/views/menu.blade.php + kirim data
+        return view('menu', [    
             'title' => 'Menu · Maison Céval',     // judul tab browser
             'active' => 'menu',     // untuk navbar: menu Menu yang aktif
             'selected' => null,     // null = tidak ada kategori yang dipilih, tombol filter "All" yang aktif
@@ -30,8 +30,8 @@ class MenuController extends Controller {     // controller untuk halaman menu (
             'catalogs' => Catalog::activeData(),     // semua katalog aktif, untuk judul grup di halaman menu
             'categories' => Category::all(),     // semua kategori, untuk tombol filter
             'contact' => Contact::current(),     // info kontak, untuk footer & tombol order
-        ]);     // tutup array data + tutup view()
-    }     // akhir fungsi index
+        ]);    
+    }    
 
 
 

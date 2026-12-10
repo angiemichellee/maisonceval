@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('instagram')->nullable();
             $table->string('email')->nullable();
-            $table->string('phoneNumber')->nullable();   // text, because numbers start with 0 / +62
+            $table->string('phoneNumber')->nullable();     // text, because numbers start with 0 / +62
             $table->string('whatsapp')->nullable();
             $table->string('address')->nullable();
             $table->string('opening_hours')->nullable();

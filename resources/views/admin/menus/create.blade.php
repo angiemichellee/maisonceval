@@ -1,33 +1,33 @@
-@extends('layout.adminlayout')     {{-- pakai layout admin --}}
+@extends('layout.adminlayout')   
 
-@section('title', $title)     {{-- judul tab dari AdminMenuController --}}
+@section('title', $title)     
 
-@section('content')     {{-- mulai isi halaman --}}
-    <div class="admin-head">     {{-- bagian judul --}}
-        <div>     {{-- pembungkus teks --}}
-            <a href="/admin/menus" class="admin-back">Kembali ke daftar menu</a>     {{-- link kembali ke daftar menu --}}
-            <h1 class="admin-title">Tambah menu</h1>     {{-- judul halaman --}}
-        </div>     {{-- tutup pembungkus --}}
-    </div>     {{-- tutup bagian judul --}}
+@section('content')     
+    <div class="admin-head">    
+        <div>    
+            <a href="/admin/menus" class="admin-back">Kembali ke daftar menu</a>    
+            <h1 class="admin-title">Tambah menu</h1>  
+        </div>  
+    </div>    
 
-    {{-- enctype wajib untuk upload file --}}
-    <form action="/admin/menus" method="POST" enctype="multipart/form-data" class="admin-form admin-form--split">     {{-- form dikirim ke POST /admin/menus (fungsi store) --}}
-        @csrf     {{-- token CSRF wajib --}}
 
-        <section class="admin-card admin-form__main">     {{-- kartu kiri: info menu --}}
-            <h2 class="admin-card__title">Informasi menu</h2>     {{-- judul kartu --}}
+    <form action="/admin/menus" method="POST" enctype="multipart/form-data" class="admin-form admin-form--split">  
+        @csrf    
 
-            <div class="field">     {{-- field nama --}}
-                <label for="name">Nama menu</label>     {{-- label --}}
-                <input type="text" id="name" name="name" value="{{ old('name') }}">     {{-- old('name') = isi lagi yang tadi diketik kalau validasi gagal --}}
-                @error('name') <p class="form-error">{{ $message }}</p> @enderror     {{-- pesan error kalau nama salah --}}
-            </div>     {{-- tutup field --}}
+        <section class="admin-card admin-form__main">     
+            <h2 class="admin-card__title">Informasi menu</h2>    
 
-            <div class="field">     {{-- field slug --}}
-                <label for="slug">Slug</label>     {{-- label --}}
-                <input type="text" id="slug" name="slug" value="{{ old('slug') }}" placeholder="strawberry-cheesecake">     {{-- placeholder = contoh isi (teks abu-abu) --}}
-                <p class="field__hint">Dipakai di alamat halaman: /menu/slug. Huruf kecil, pisahkan kata dengan tanda -.</p>     {{-- petunjuk cara isi slug --}}
-                @error('slug') <p class="form-error">{{ $message }}</p> @enderror     {{-- pesan error slug --}}
+            <div class="field">   
+                <label for="name">Nama menu</label>    
+                <input type="text" id="name" name="name" value="{{ old('name') }}">     
+                @error('name') <p class="form-error">{{ $message }}</p> @enderror    
+            </div>  
+
+            <div class="field">   
+                <label for="slug">Slug</label>  
+                <input type="text" id="slug" name="slug" value="{{ old('slug') }}" placeholder="strawberry-cheesecake">    
+                <p class="field__hint">Dipakai di alamat halaman: /menu/slug. Huruf kecil, pisahkan kata dengan tanda -.</p>    
+                @error('slug') <p class="form-error">{{ $message }}</p> @enderror    
             </div>     {{-- tutup field --}}
 
             <div class="field">     {{-- field deskripsi --}}

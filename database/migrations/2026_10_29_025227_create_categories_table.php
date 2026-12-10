@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->string('name');                 // Cheesecakes, Tarts, Little Treats
-            $table->string('slug')->unique();       // /menu/category/tarts
+            $table->string('name');    // Cheesecakes, Tarts, Little Treats
+            $table->string('slug')->unique();     // /menu/category/tarts
             $table->text('description')->nullable();
             $table->timestamps();
         });
